@@ -1,0 +1,63 @@
+:root{
+  /* Light, warm, simple */
+  --bg:#f7faf9;
+  --panel:#ffffff;
+  --text:#1f2937; /* gray-800 */
+  --muted:#6b7280; /* gray-500 */
+  --accent:#15b8a6; /* soft teal */
+  --accent-ink:#063d38;
+  --border:#e5e7eb; /* gray-200 */
+  --border-strong:#d1d5db; /* gray-300 */
+  --ok:#16a34a; /* green-600 */
+  --warn:#eab308; /* yellow-500 */
+  --err:#ef4444; /* red-500 */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; padding:24px; font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color:var(--text); background:var(--bg); line-height:1.6; font-size:15px;
+}
+header{max-width:1120px; margin:0 auto 16px auto}
+header h1{margin:0 0 4px 0; font-size:24px}
+.subtitle{color:var(--muted); margin:0}
+main{max-width:1120px; margin:0 auto; display:grid; gap:16px}
+.panel{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; box-shadow:0 6px 16px rgba(0,0,0,.06)
+}
+.panel h2{margin:0 0 12px 0; font-size:18px}
+.row{display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap}
+.row.actions{justify-content:space-between}
+label{min-width:3rem}
+label.inline{display:flex; align-items:center; gap:6px}
+input, textarea, select, output{
+  background:#fff; color:var(--text); border:1px solid var(--border-strong); border-radius:8px; padding:10px 12px; font-size:14px; width:100%;
+}
+input:focus, textarea:focus, select:focus, button:focus, .grid .cell.click:focus{
+  outline:none; box-shadow:0 0 0 3px rgba(21,184,166,.25); border-color:var(--accent);
+}
+textarea{resize:vertical}
+button{
+  background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px; padding:10px 14px; font-weight:600; cursor:pointer; transition:transform .04s ease, box-shadow .2s ease; box-shadow:0 2px 8px rgba(21,184,166,.25)
+}
+button:hover{transform:translateY(-1px)}
+button.ghost{background:transparent; color:var(--text); border:1px solid var(--border-strong); box-shadow:none}
+.result{display:flex; gap:8px; align-items:center}
+.result .label{color:var(--muted)}
+output{flex:1; font-size:18px; font-variant-numeric:tabular-nums; background:#fff}
+.error{color:var(--err)}
+.hint{color:var(--muted); font-size:12px}
+footer{max-width:1120px; margin:8px auto 0 auto; color:var(--muted)}
+
+.grid{display:grid; gap:6px; grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.grid .cell{background:#fff; border:1px solid var(--border); padding:10px; border-radius:10px}
+.grid .cell.click{cursor:pointer}
+.grid .cell:hover{border-color:var(--border-strong); box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.grid .cell.copied{border-color:var(--ok); box-shadow:0 0 0 2px rgba(22,163,74,.22) inset}
+.grid .cell h3{margin:0 0 6px 0; font-size:13px; color:var(--accent-ink)}
+.grid .cell .value{font-variant-numeric:tabular-nums; font-size:14px}
+.grid .cell .hint.small{color:var(--muted); font-size:11px; margin-top:6px}
+
+@media (max-width:640px){
+  body{padding:16px}
+}
